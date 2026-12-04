@@ -1,0 +1,1154 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pradeep S Shingri — Computer Science Student &amp; Software Builder</title>
+    <meta
+      name="description"
+      content="Personal portfolio of Pradeep S Shingri, Computer Science student from Gajendragada building fast, intuitive web applications and software systems."
+    />
+    <meta property="og:title" content="Pradeep S Shingri — Portfolio" />
+    <meta
+      property="og:description"
+      content="Personal portfolio of Pradeep S Shingri, Computer Science student from Gajendragada building fast, intuitive web applications and software systems."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#08080a" />
+
+    <!-- Distinctive Display (Syne) + Crisp Body (Plus Jakarta Sans) + Tabular Mono (JetBrains Mono) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Prevent theme flash before stylesheet paints -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('ps-portfolio-theme');
+          if (saved === 'light' || saved === 'dark') {
+            document.documentElement.setAttribute('data-theme', saved);
+          }
+        } catch (err) {
+          // Storage unavailable; default dark theme remains active
+        }
+      })();
+    </script>
+
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- Viewport scroll progress bar (compositor-driven scaleX) -->
+    <div class="scroll-progress" aria-hidden="true">
+      <span class="scroll-progress__bar" id="scroll-progress-bar"></span>
+    </div>
+
+    <!-- Sticky Glassmorphic Navigation Bar (Strict 3-Zone Top Bar Contract) -->
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <!-- Zone 1: Brand Wordmark -->
+        <a href="#top" class="brand-mark">Pradeep Shingri</a>
+
+        <!-- Zone 2: Primary Navigation -->
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="#about" class="nav-link" data-nav-link="about">About</a>
+          <a href="#skills" class="nav-link" data-nav-link="skills">Skills</a>
+          <a href="#projects" class="nav-link" data-nav-link="projects">Projects</a>
+          <a href="#journey" class="nav-link" data-nav-link="journey">Journey</a>
+          <a href="#contact" class="nav-link" data-nav-link="contact">Contact</a>
+        </nav>
+
+        <!-- Zone 3: Primary Action & Utility Controls -->
+        <div class="header-actions">
+          <button
+            type="button"
+            class="icon-btn theme-toggle"
+            id="theme-toggle"
+            aria-label="Switch to light theme"
+            aria-pressed="false"
+            title="Toggle color theme"
+          >
+            <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2"></path>
+              <path d="M12 20v2"></path>
+              <path d="m4.93 4.93 1.41 1.41"></path>
+              <path d="m17.66 17.66 1.41 1.41"></path>
+              <path d="M2 12h2"></path>
+              <path d="M20 12h2"></path>
+              <path d="m6.34 17.66-1.41 1.41"></path>
+              <path d="m19.07 4.93-1.41 1.41"></path>
+            </svg>
+            <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </button>
+
+          <a href="#contact" class="btn btn-primary btn-sm header-cta">Get in Touch</a>
+
+          <button
+            type="button"
+            class="icon-btn nav-toggle"
+            id="nav-toggle"
+            aria-label="Open navigation menu"
+            aria-controls="mobile-drawer"
+            aria-expanded="false"
+          >
+            <span class="hamburger-lines" aria-hidden="true">
+              <span></span>
+              <span></span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+    <aside
+      class="mobile-drawer"
+      id="mobile-drawer"
+      aria-label="Mobile navigation"
+      aria-hidden="true"
+    >
+      <div class="mobile-drawer__head">
+        <span class="brand-mark">Pradeep Shingri</span>
+        <button
+          type="button"
+          class="icon-btn"
+          id="drawer-close"
+          aria-label="Close navigation menu"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="mobile-drawer__nav" aria-label="Mobile primary links">
+        <a href="#about" class="mobile-nav-link" data-drawer-link>About</a>
+        <a href="#skills" class="mobile-nav-link" data-drawer-link>Skills</a>
+        <a href="#projects" class="mobile-nav-link" data-drawer-link>Projects</a>
+        <a href="#journey" class="mobile-nav-link" data-drawer-link>Journey</a>
+        <a href="#contact" class="mobile-nav-link" data-drawer-link>Contact</a>
+      </nav>
+
+      <div class="mobile-drawer__foot">
+        <p class="meta-line">Gajendragada, India &middot; Open to Internships</p>
+        <a href="#contact" class="btn btn-primary btn-full" data-drawer-link>Start a Conversation</a>
+      </div>
+    </aside>
+
+    <main id="main-content">
+      <!-- HERO SECTION -->
+      <section class="hero" id="hero" aria-labelledby="hero-heading">
+        <canvas
+          id="hero-canvas"
+          class="hero-canvas"
+          data-testid="hero-canvas"
+          aria-hidden="true"
+        ></canvas>
+
+        <div class="container hero-layout">
+          <div class="hero-copy">
+            <p class="hero-kicker">
+              <span class="hero-kicker__accent">Open to Internships &amp; Freelance</span>
+              <span aria-hidden="true">&middot;</span>
+              <span>Gajendragada, India</span>
+            </p>
+
+            <h1 id="hero-heading" class="hero-title">
+              Pradeep S Shingri<span class="accent-mark" aria-hidden="true">.</span>
+            </h1>
+
+            <p class="hero-role">
+              Computer Science student building fast, intuitive web apps and clean digital systems.
+            </p>
+
+            <p class="hero-lead">
+              Combining strong foundations in C, C++, and Python with thoughtful UI/UX craft to turn everyday college and workflow bottlenecks into organized, dependable software.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#projects" class="btn btn-primary" data-magnetic>
+                <span>View Projects</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </a>
+              <a href="#smartprint-demo" class="btn btn-secondary">
+                <span>Try SmartPrint Demo</span>
+              </a>
+            </div>
+
+            <p class="hero-guide-hint">
+              <span>Interactive portfolio</span>
+              <span aria-hidden="true">&middot;</span>
+              <button type="button" class="inline-guide-btn" id="open-quick-jump-hero">
+                Press <kbd>K</kbd> for Quick Jump
+              </button>
+              <span aria-hidden="true">&middot;</span>
+              <a href="#about" class="inline-guide-link">Explore skills &amp; case studies below</a>
+            </p>
+          </div>
+
+          <figure class="hero-portrait-card" data-tilt-card>
+            <div class="hero-portrait-stage">
+              <img
+                src="/assets/aistudio/IMG-20261204-WA0008_aa74e8ec.png"
+                alt="Monochrome studio portrait of Pradeep S Shingri"
+                class="hero-portrait-img"
+                width="640"
+                height="820"
+                decoding="async"
+                fetchpriority="high"
+                referrerpolicy="no-referrer"
+              />
+              <div class="hero-portrait-fallback" aria-hidden="true" hidden>
+                <span class="monogram">PS</span>
+                <span class="fallback-caption">Pradeep S Shingri</span>
+              </div>
+            </div>
+            <figcaption class="hero-portrait-caption">
+              <span>Computer Science Student</span>
+              <span aria-hidden="true">/</span>
+              <span>SmartPrint Creator</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Full-width Editorial Highlights Row beneath Hero Split -->
+        <div class="container">
+          <dl class="hero-metrics" aria-label="Portfolio highlights">
+            <div class="metric-item">
+              <dt class="metric-label">Flagship System</dt>
+              <dd class="metric-value">SmartPrint</dd>
+              <dd class="metric-sub">College print order &amp; admin platform</dd>
+            </div>
+            <div class="metric-item">
+              <dt class="metric-label">Core Languages</dt>
+              <dd class="metric-value tabular-nums">04+</dd>
+              <dd class="metric-sub">C, C++, Python &amp; ES6+ JavaScript</dd>
+            </div>
+            <div class="metric-item">
+              <dt class="metric-label">Design Focus</dt>
+              <dd class="metric-value">UI / UX</dd>
+              <dd class="metric-sub">Accessible, zero-clutter interfaces</dd>
+            </div>
+            <div class="metric-item">
+              <dt class="metric-label">Home Base</dt>
+              <dd class="metric-value">Gajendragada</dd>
+              <dd class="metric-sub">Available for remote &amp; onsite roles</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- Subtle Editorial Marquee Divider -->
+      <div class="marquee-band" aria-hidden="true">
+        <div class="marquee-track">
+          <span>Computer Science</span>
+          <span class="marquee-sep">&middot;</span>
+          <span>SmartPrint – PrintEase</span>
+          <span class="marquee-sep">&middot;</span>
+          <span>C &amp; C++ Systems</span>
+          <span class="marquee-sep">&middot;</span>
+          <span>Python Engineering</span>
+          <span class="marquee-sep">&middot;</span>
+          <span>Semantic HTML5 &amp; CSS3</span>
+          <span class="marquee-sep">&middot;</span>
+          <span>UI/UX Fundamentals</span>
+          <span class="marquee-sep">&middot;</span>
+          <span>Computer Science</span>
+          <span class="marquee-sep">&middot;</span>
+          <span>SmartPrint – PrintEase</span>
+          <span class="marquee-sep">&middot;</span>
+          <span>C &amp; C++ Systems</span>
+          <span class="marquee-sep">&middot;</span>
+          <span>Python Engineering</span>
+          <span class="marquee-sep">&middot;</span>
+          <span>Semantic HTML5 &amp; CSS3</span>
+          <span class="marquee-sep">&middot;</span>
+          <span>UI/UX Fundamentals</span>
+          <span class="marquee-sep">&middot;</span>
+        </div>
+      </div>
+
+      <!-- ABOUT & SKILLS (BENTO GRID) -->
+      <section class="section" id="about" aria-labelledby="about-heading">
+        <div class="container">
+          <div class="section-header reveal">
+            <p class="section-index">01. About &amp; Skills</p>
+            <h2 id="about-heading" class="section-title">
+              Grounded in fundamentals, shaped for real people.
+            </h2>
+          </div>
+
+          <div class="bento-grid">
+            <!-- Bento Card 1: Bio Narrative -->
+            <article class="bento-card bento-bio reveal">
+              <p class="card-kicker">Profile &middot; Computer Science Student</p>
+              <h3 class="card-heading">
+                Building clear, reliable software from first principles.
+              </h3>
+              <p class="card-body">
+                I am Pradeep S Shingri, a Computer Science student based in Gajendragada with a strong interest in practical web development, systems programming, and clean interface design. I enjoy taking frustrating, paper-heavy workflows—like college document printing—and redesigning them into fast, structured web systems.
+              </p>
+              <p class="card-body">
+                Whether writing C++ algorithms, Python backend utilities, or semantic HTML and CSS layouts, I care deeply about clarity, speed, and accessibility. Every project is an opportunity to make complex mechanics feel effortless for the person on the other side of the screen.
+              </p>
+            </article>
+
+            <!-- Bento Card 2: Quick Snapshot / Highlights -->
+            <aside class="bento-card bento-stats reveal" aria-label="Quick profile facts">
+              <p class="card-kicker">At a Glance</p>
+              <h3 class="card-heading">Current Focus &amp; Availability</h3>
+
+              <dl class="fact-list">
+                <div class="fact-row">
+                  <dt>Location</dt>
+                  <dd>Gajendragada, Karnataka</dd>
+                </div>
+                <div class="fact-row">
+                  <dt>Discipline</dt>
+                  <dd>Computer Science</dd>
+                </div>
+                <div class="fact-row">
+                  <dt>Flagship Project</dt>
+                  <dd>SmartPrint – PrintEase</dd>
+                </div>
+                <div class="fact-row">
+                  <dt>Availability</dt>
+                  <dd class="fact-accent">Internships &amp; Freelance</dd>
+                </div>
+                <div class="fact-row">
+                  <dt>Direct Email</dt>
+                  <dd class="mono-text">shingripradeep@gmail.com</dd>
+                </div>
+              </dl>
+            </aside>
+
+            <!-- Skills Anchor inside the Bento Grid -->
+            <div class="bento-skills-anchor" id="skills" aria-hidden="true"></div>
+
+            <!-- Interactive Skill Context Spotlight (Instructive Guide Bar) -->
+            <div class="bento-card bento-skill-spotlight reveal" aria-live="polite" id="skill-spotlight">
+              <div class="skill-spotlight__copy">
+                <p class="card-kicker" id="skill-spotlight-kicker">
+                  Interactive Skill Guide &middot; Select any skill below to see real usage
+                </p>
+                <h3 class="skill-spotlight__title" id="skill-spotlight-title">
+                  Python &mdash; Primary Scripting &amp; App Logic
+                </h3>
+                <p class="skill-spotlight__desc" id="skill-spotlight-desc">
+                  Clean automation scripts, PDF/order workflow backend prototyping, and offline CLI tooling.
+                </p>
+                <p class="skill-spotlight__applied" id="skill-spotlight-applied">
+                  Applied in: SmartPrint – PrintEase order engine &amp; PyNote CLI
+                </p>
+              </div>
+              <div class="skill-spotlight__action">
+                <button
+                  type="button"
+                  class="btn btn-secondary btn-sm"
+                  id="skill-spotlight-cta"
+                  data-spotlight-project="smartprint-printease"
+                >
+                  <span>Inspect Related Project</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7"></path>
+                    <path d="M7 7h10v10"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Bento Card 3: Core Languages -->
+            <article class="bento-card bento-skill reveal" data-spotlight-card>
+              <div class="skill-card-head">
+                <span class="skill-num tabular-nums">01</span>
+                <h3 class="card-subheading">Programming &amp; Systems</h3>
+              </div>
+              <p class="skill-summary">
+                Structured problem solving, memory-aware programming, and clean algorithmic thinking.
+              </p>
+              <ul class="skill-list">
+                <li>
+                  <button type="button" class="skill-trigger" data-skill="c" aria-pressed="false">
+                    <span class="skill-name">C</span>
+                    <span class="skill-detail">Core logic &amp; pointers</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="skill-trigger" data-skill="cpp" aria-pressed="false">
+                    <span class="skill-name">C++</span>
+                    <span class="skill-detail">OOP &amp; data structures</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="skill-trigger is-selected" data-skill="python" aria-pressed="true">
+                    <span class="skill-name">Python</span>
+                    <span class="skill-detail">Scripting &amp; app logic</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="skill-trigger" data-skill="dsa" aria-pressed="false">
+                    <span class="skill-name">Problem Solving</span>
+                    <span class="skill-detail">Algorithms &amp; complexity</span>
+                  </button>
+                </li>
+              </ul>
+            </article>
+
+            <!-- Bento Card 4: Web Engineering -->
+            <article class="bento-card bento-skill reveal" data-spotlight-card>
+              <div class="skill-card-head">
+                <span class="skill-num tabular-nums">02</span>
+                <h3 class="card-subheading">Web Engineering</h3>
+              </div>
+              <p class="skill-summary">
+                Standards-first frontends engineered with responsive grids, semantic markup, and ES6+.
+              </p>
+              <ul class="skill-list">
+                <li>
+                  <button type="button" class="skill-trigger" data-skill="html5" aria-pressed="false">
+                    <span class="skill-name">HTML5</span>
+                    <span class="skill-detail">Semantic &amp; ARIA landmarks</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="skill-trigger" data-skill="css3" aria-pressed="false">
+                    <span class="skill-name">CSS3</span>
+                    <span class="skill-detail">Grid, Flexbox &amp; tokens</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="skill-trigger" data-skill="javascript" aria-pressed="false">
+                    <span class="skill-name">JavaScript (ES6+)</span>
+                    <span class="skill-detail">DOM, modules &amp; state</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="skill-trigger" data-skill="responsive" aria-pressed="false">
+                    <span class="skill-name">Responsive Web</span>
+                    <span class="skill-detail">Mobile-first architecture</span>
+                  </button>
+                </li>
+              </ul>
+            </article>
+
+            <!-- Bento Card 5: Design & Workflow -->
+            <article class="bento-card bento-skill reveal" data-spotlight-card>
+              <div class="skill-card-head">
+                <span class="skill-num tabular-nums">03</span>
+                <h3 class="card-subheading">UI/UX &amp; Workflow</h3>
+              </div>
+              <p class="skill-summary">
+                Human-centered screen hierarchy, disciplined typography, and clean version control.
+              </p>
+              <ul class="skill-list">
+                <li>
+                  <button type="button" class="skill-trigger" data-skill="uiux" aria-pressed="false">
+                    <span class="skill-name">Basic UI/UX Design</span>
+                    <span class="skill-detail">Flows &amp; visual hierarchy</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="skill-trigger" data-skill="wireframing" aria-pressed="false">
+                    <span class="skill-name">Wireframing</span>
+                    <span class="skill-detail">Student &amp; admin journeys</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="skill-trigger" data-skill="git" aria-pressed="false">
+                    <span class="skill-name">Git &amp; GitHub</span>
+                    <span class="skill-detail">Branching &amp; releases</span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="skill-trigger" data-skill="accessibility" aria-pressed="false">
+                    <span class="skill-name">Accessibility</span>
+                    <span class="skill-detail">WCAG AA &amp; keyboard nav</span>
+                  </button>
+                </li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURED PROJECTS -->
+      <section class="section section-alt" id="projects" aria-labelledby="projects-heading">
+        <div class="container">
+          <div class="section-header section-header--split reveal">
+            <div>
+              <p class="section-index">02. Selected Work</p>
+              <h2 id="projects-heading" class="section-title">Featured Projects</h2>
+            </div>
+
+            <div class="projects-controls">
+              <div
+                class="filter-tabs"
+                role="tablist"
+                aria-label="Filter projects by category"
+                id="project-filters"
+              >
+                <span class="filter-indicator" id="filter-indicator" aria-hidden="true"></span>
+                <button
+                  type="button"
+                  role="tab"
+                  class="filter-tab is-active"
+                  data-filter="all"
+                  aria-selected="true"
+                >
+                  All Works
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  class="filter-tab"
+                  data-filter="web-dev"
+                  aria-selected="false"
+                >
+                  Web Dev
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  class="filter-tab"
+                  data-filter="systems"
+                  aria-selected="false"
+                >
+                  Systems &amp; CLI
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  class="filter-tab"
+                  data-filter="design"
+                  aria-selected="false"
+                >
+                  UI/UX Design
+                </button>
+              </div>
+              <p
+                class="filter-status tabular-nums"
+                id="projects-count"
+                aria-live="polite"
+              >
+                Showing 4 of 4 projects &middot; Click any build for full case study
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="projects-grid"
+            id="projects-grid"
+            data-testid="projects-grid"
+          >
+            <!-- Rendered and updated dynamically by script.js from portfolio-logic.js -->
+          </div>
+
+          <!-- Interactive & Instructive SmartPrint – PrintEase Live Estimator Workbench -->
+          <section
+            class="smartprint-lab reveal"
+            id="smartprint-demo"
+            aria-labelledby="smartprint-lab-heading"
+          >
+            <div class="smartprint-lab__head">
+              <div>
+                <p class="card-kicker">Interactive Walkthrough &middot; SmartPrint – PrintEase</p>
+                <h3 id="smartprint-lab-heading" class="card-heading">
+                  Experience the live student print estimator &amp; queue.
+                </h3>
+              </div>
+              <p class="smartprint-lab__guide">
+                Adjust pages, print mode, or duplex savings below—then simulate an order to watch the campus print queue update in real time.
+              </p>
+            </div>
+
+            <div class="smartprint-lab__grid">
+              <!-- Step-by-step Student Controls -->
+              <div class="lab-controls">
+                <div class="lab-control-group">
+                  <div class="lab-label-row">
+                    <label for="sp-pages" class="form-label">1. Document Pages</label>
+                    <output for="sp-pages" id="sp-pages-value" class="lab-readout tabular-nums">24 pages</output>
+                  </div>
+                  <input
+                    type="range"
+                    id="sp-pages"
+                    class="lab-range"
+                    min="1"
+                    max="150"
+                    value="24"
+                  />
+                  <div class="lab-range-scale tabular-nums" aria-hidden="true">
+                    <span>1 pg</span>
+                    <span>50 pg</span>
+                    <span>100 pg</span>
+                    <span>150 pg</span>
+                  </div>
+                </div>
+
+                <div class="lab-control-row">
+                  <div class="lab-control-group">
+                    <span class="form-label" id="sp-copies-label">2. Copies</span>
+                    <div class="stepper" role="group" aria-labelledby="sp-copies-label">
+                      <button type="button" class="stepper-btn" id="sp-copies-dec" aria-label="Decrease copies">&minus;</button>
+                      <span class="stepper-value tabular-nums" id="sp-copies-value">1</span>
+                      <button type="button" class="stepper-btn" id="sp-copies-inc" aria-label="Increase copies">+</button>
+                    </div>
+                  </div>
+
+                  <div class="lab-control-group">
+                    <span class="form-label" id="sp-mode-label">3. Ink Mode</span>
+                    <div class="seg-group" role="group" aria-labelledby="sp-mode-label">
+                      <button type="button" class="seg-btn is-active" data-sp-mode="bw" aria-pressed="true">B&amp;W (₹2)</button>
+                      <button type="button" class="seg-btn" data-sp-mode="color" aria-pressed="false">Color (₹8)</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="lab-control-row">
+                  <div class="lab-control-group">
+                    <span class="form-label" id="sp-sides-label">4. Sidedness</span>
+                    <div class="seg-group" role="group" aria-labelledby="sp-sides-label">
+                      <button type="button" class="seg-btn is-active" data-sp-duplex="true" aria-pressed="true">Double-Sided (-15%)</button>
+                      <button type="button" class="seg-btn" data-sp-duplex="false" aria-pressed="false">Single-Sided</button>
+                    </div>
+                  </div>
+
+                  <div class="lab-control-group">
+                    <span class="form-label" id="sp-binding-label">5. Finishing</span>
+                    <div class="seg-group" role="group" aria-labelledby="sp-binding-label">
+                      <button type="button" class="seg-btn is-active" data-sp-binding="none" aria-pressed="true">Loose</button>
+                      <button type="button" class="seg-btn" data-sp-binding="staple" aria-pressed="false">Stapled (+₹5)</button>
+                      <button type="button" class="seg-btn" data-sp-binding="spiral" aria-pressed="false">Spiral (+₹30)</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Live Pricing Receipt + Simulated Campus Queue -->
+              <div class="lab-output">
+                <div class="lab-receipt">
+                  <div class="lab-receipt__top">
+                    <div>
+                      <span class="meta-label">Estimated Student Total</span>
+                      <p class="lab-total tabular-nums" id="sp-total-display">₹40.80</p>
+                    </div>
+                    <div class="lab-sheets-meta">
+                      <span class="meta-label">Paper Used</span>
+                      <p class="lab-sheets tabular-nums" id="sp-sheets-display">12 physical sheets</p>
+                    </div>
+                  </div>
+
+                  <p class="lab-formula mono-text" id="sp-formula-display">
+                    24 pg &times; 1 copy &times; ₹2 (B&amp;W) &minus; ₹7.20 duplex savings
+                  </p>
+
+                  <div class="lab-receipt__actions">
+                    <button type="button" class="btn btn-primary btn-sm" id="sp-place-order" data-magnetic>
+                      <span>Simulate Print Order</span>
+                    </button>
+                    <button type="button" class="text-link" data-open-case-study="smartprint-printease" id="sp-open-case-from-lab">
+                      Read Full Architecture
+                    </button>
+                  </div>
+                </div>
+
+                <div class="lab-queue">
+                  <div class="lab-queue__head">
+                    <span class="meta-label">Live Admin Print Queue</span>
+                    <span class="meta-label tabular-nums" id="sp-queue-count">3 active jobs</span>
+                  </div>
+                  <ul class="lab-queue__list" id="sp-queue-list" aria-live="polite">
+                    <!-- Populated & updated live by script.js -->
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- EXPERIENCE & EDUCATION TIMELINE -->
+      <section class="section" id="journey" aria-labelledby="journey-heading">
+        <div class="container">
+          <div class="section-header section-header--split reveal">
+            <div>
+              <p class="section-index">03. Experience &amp; Education</p>
+              <h2 id="journey-heading" class="section-title">Academic &amp; Engineering Journey</h2>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="timeline-toggle-all" aria-expanded="true">
+              Collapse Details
+            </button>
+          </div>
+
+          <ol class="timeline" aria-label="Experience and education timeline">
+            <li class="timeline-item is-expanded reveal">
+              <div class="timeline-date tabular-nums">2025 &ndash; 2026</div>
+              <div class="timeline-content">
+                <div class="timeline-header-row">
+                  <div>
+                    <p class="timeline-meta">Featured Build &middot; Gajendragada</p>
+                    <h3 class="timeline-title">Lead Developer &mdash; SmartPrint (PrintEase)</h3>
+                  </div>
+                  <button
+                    type="button"
+                    class="timeline-toggle"
+                    aria-expanded="true"
+                    aria-controls="timeline-panel-1"
+                  >
+                    <span>Hide details</span>
+                  </button>
+                </div>
+                <p class="timeline-desc">
+                  Designed and engineered a college printing management platform connecting student PDF submissions directly with print-center queue operations.
+                </p>
+                <div class="timeline-panel" id="timeline-panel-1">
+                  <ul class="timeline-bullets">
+                    <li>Built student-facing PDF upload, print preference controls, and real-time cost calculation prior to order placement.</li>
+                    <li>Created admin workflows to update per-page pricing rates and track live order statuses from Pending to Ready.</li>
+                    <li>Focused on clean UI/UX clarity so students can submit print requests in under a minute.</li>
+                  </ul>
+                </div>
+              </div>
+            </li>
+
+            <li class="timeline-item is-expanded reveal">
+              <div class="timeline-date tabular-nums">2023 &ndash; Present</div>
+              <div class="timeline-content">
+                <div class="timeline-header-row">
+                  <div>
+                    <p class="timeline-meta">Undergraduate Study &middot; Gajendragada</p>
+                    <h3 class="timeline-title">Computer Science Student</h3>
+                  </div>
+                  <button
+                    type="button"
+                    class="timeline-toggle"
+                    aria-expanded="true"
+                    aria-controls="timeline-panel-2"
+                  >
+                    <span>Hide details</span>
+                  </button>
+                </div>
+                <p class="timeline-desc">
+                  Building a strong academic foundation in programming languages, software engineering, and modern web standards.
+                </p>
+                <div class="timeline-panel" id="timeline-panel-2">
+                  <ul class="timeline-bullets">
+                    <li>Core coursework spanning C, C++, Python, Data Structures &amp; Algorithms, Database Systems, and Web Development.</li>
+                    <li>Applied classroom theory to practical tools including algorithm runtime benchmarker utilities and student UI prototypes.</li>
+                    <li>Collaborating with peers on lab debugging, code structure reviews, and technical presentations.</li>
+                  </ul>
+                </div>
+              </div>
+            </li>
+
+            <li class="timeline-item is-expanded reveal">
+              <div class="timeline-date tabular-nums">2024 &ndash; 2025</div>
+              <div class="timeline-content">
+                <div class="timeline-header-row">
+                  <div>
+                    <p class="timeline-meta">Self-Directed Practice &middot; UI/UX &amp; Systems</p>
+                    <h3 class="timeline-title">Frontend Craft &amp; CLI Tooling</h3>
+                  </div>
+                  <button
+                    type="button"
+                    class="timeline-toggle"
+                    aria-expanded="true"
+                    aria-controls="timeline-panel-3"
+                  >
+                    <span>Hide details</span>
+                  </button>
+                </div>
+                <p class="timeline-desc">
+                  Deepened hands-on skills in responsive interface engineering, semantic HTML5/CSS3 architecture, and Python productivity scripts.
+                </p>
+                <div class="timeline-panel" id="timeline-panel-3">
+                  <ul class="timeline-bullets">
+                    <li>Authored accessible dark/light token systems and responsive Grid layouts without external UI frameworks.</li>
+                    <li>Developed Python terminal tools for indexing study notes and comparing algorithm efficiency cleanly.</li>
+                  </ul>
+                </div>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- CONTACT SECTION -->
+      <section class="section section-alt" id="contact" aria-labelledby="contact-heading">
+        <div class="container">
+          <div class="section-header reveal">
+            <p class="section-index">04. Contact</p>
+            <h2 id="contact-heading" class="section-title">Let’s build something useful together.</h2>
+          </div>
+
+          <div class="contact-layout">
+            <div class="contact-info reveal">
+              <p class="contact-lead">
+                Whether you have an internship opportunity, a web development project, or want to talk through SmartPrint – PrintEase, feel free to send a note directly.
+              </p>
+
+              <div class="email-copy-block">
+                <div class="email-copy-meta">
+                  <span class="meta-label">Direct Email</span>
+                  <a href="mailto:shingripradeep@gmail.com" class="email-address">
+                    shingripradeep@gmail.com
+                  </a>
+                </div>
+                <button
+                  type="button"
+                  class="btn btn-secondary btn-sm"
+                  id="copy-email-btn"
+                  aria-label="Copy email address shingripradeep@gmail.com"
+                >
+                  <svg class="copy-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                  </svg>
+                  <span id="copy-email-label">Copy Email</span>
+                </button>
+              </div>
+
+              <dl class="channel-list">
+                <div class="channel-row">
+                  <dt>Location</dt>
+                  <dd>Gajendragada, Karnataka, India</dd>
+                </div>
+                <div class="channel-row">
+                  <dt>GitHub</dt>
+                  <dd>
+                    <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="text-link">
+                      github.com/pradeepshingri
+                    </a>
+                  </dd>
+                </div>
+                <div class="channel-row">
+                  <dt>LinkedIn</dt>
+                  <dd>
+                    <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" class="text-link">
+                      linkedin.com/in/pradeepshingri
+                    </a>
+                  </dd>
+                </div>
+                <div class="channel-row">
+                  <dt>Resume</dt>
+                  <dd>
+                    <a href="#contact-form" class="text-link" id="request-resume-link">
+                      Request Resume PDF via form
+                    </a>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="contact-form-panel reveal">
+              <div class="form-readiness" aria-live="polite">
+                <div class="form-readiness__head">
+                  <span class="meta-label">Message Checklist</span>
+                  <span class="form-readiness__count tabular-nums" id="form-readiness-count">0 of 4 fields ready</span>
+                </div>
+                <div class="form-readiness__bar" aria-hidden="true">
+                  <span class="form-readiness__fill" id="form-readiness-fill"></span>
+                </div>
+              </div>
+
+              <form id="contact-form" class="contact-form" novalidate aria-label="Send a message to Pradeep S Shingri">
+                <div class="form-row-two">
+                  <div class="form-field">
+                    <label for="contact-name" class="form-label">Full Name</label>
+                    <input
+                      type="text"
+                      id="contact-name"
+                      name="name"
+                      class="form-input"
+                      placeholder="Your name"
+                      autocomplete="name"
+                      required
+                      aria-describedby="error-name"
+                    />
+                    <p class="field-error" id="error-name" role="alert"></p>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="contact-email" class="form-label">Email Address</label>
+                    <input
+                      type="email"
+                      id="contact-email"
+                      name="email"
+                      class="form-input"
+                      placeholder="you@example.com"
+                      autocomplete="email"
+                      required
+                      aria-describedby="error-email"
+                    />
+                    <p class="field-error" id="error-email" role="alert"></p>
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label for="contact-subject" class="form-label">Subject</label>
+                  <input
+                    type="text"
+                    id="contact-subject"
+                    name="subject"
+                    class="form-input"
+                    placeholder="Internship, freelance project, or collaboration"
+                    required
+                    aria-describedby="error-subject"
+                  />
+                  <p class="field-error" id="error-subject" role="alert"></p>
+                </div>
+
+                <div class="form-field">
+                  <div class="lab-label-row">
+                    <label for="contact-message" class="form-label">Message</label>
+                    <span class="meta-label tabular-nums" id="message-char-count">0 / 2000 &middot; min 15 chars</span>
+                  </div>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    rows="5"
+                    class="form-input form-textarea"
+                    placeholder="Share a few details about your project, role, or timeline..."
+                    required
+                    aria-describedby="error-message"
+                  ></textarea>
+                  <p class="field-error" id="error-message" role="alert"></p>
+                </div>
+
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary" data-magnetic>
+                    <span>Send Message</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="m22 2-7 20-4-9-9-4Z"></path>
+                      <path d="M22 2 11 13"></path>
+                    </svg>
+                  </button>
+                  <span class="form-hint">Typically replies within 24 hours.</span>
+                </div>
+              </form>
+
+              <div
+                class="form-confirmation"
+                id="form-confirmation"
+                role="status"
+                aria-live="polite"
+                hidden
+              >
+                <div class="form-confirmation__head">
+                  <h3 class="form-confirmation__title">Message queued for Pradeep</h3>
+                  <button type="button" class="text-link" id="send-another-btn">Send another note</button>
+                </div>
+                <p class="form-confirmation__summary" id="form-confirmation-summary"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="footer-copy">
+          &copy; <span id="footer-year">2026</span> Pradeep S Shingri &middot; Gajendragada, India
+        </p>
+
+        <div class="footer-links">
+          <a
+            href="https://github.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-icon-link"
+            aria-label="GitHub profile"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+              <path d="M9 18c-4.51 2-5-2-7-2"></path>
+            </svg>
+          </a>
+          <a
+            href="https://linkedin.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-icon-link"
+            aria-label="LinkedIn profile"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+              <rect width="4" height="12" x="2" y="9"></rect>
+              <circle cx="4" cy="4" r="2"></circle>
+            </svg>
+          </a>
+          <a
+            href="mailto:shingripradeep@gmail.com"
+            class="footer-icon-link"
+            aria-label="Email Pradeep S Shingri"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+          </a>
+        </div>
+
+        <div class="footer-controls">
+          <button type="button" class="back-to-top" id="open-quick-jump-footer" aria-label="Open quick jump menu">
+            <span>Quick Jump</span>
+            <kbd>K</kbd>
+          </button>
+          <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">
+            <span>Back to Top</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m18 15-6-6-6 6"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Accessible Quick-Jump & Keyboard Guide (<dialog>) -->
+    <dialog id="quick-jump-modal" class="quick-jump-modal" aria-labelledby="quick-jump-title">
+      <div class="quick-jump-surface">
+        <div class="quick-jump-head">
+          <div>
+            <p class="card-kicker">Interactive Navigation Guide</p>
+            <h2 id="quick-jump-title" class="quick-jump-title">Quick Jump &amp; Actions</h2>
+          </div>
+          <button type="button" class="icon-btn" id="quick-jump-close" aria-label="Close quick jump menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18"></path>
+              <path d="m6 6 12 12"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="quick-jump-list" role="menu">
+          <button type="button" class="quick-jump-item" data-jump-action="section:#about">
+            <span>Jump to About &amp; Interactive Skills</span>
+            <span class="quick-jump-hint">Section 01</span>
+          </button>
+          <button type="button" class="quick-jump-item" data-jump-action="section:#projects">
+            <span>Jump to Featured Projects</span>
+            <span class="quick-jump-hint">Section 02</span>
+          </button>
+          <button type="button" class="quick-jump-item" data-jump-action="section:#smartprint-demo">
+            <span>Try SmartPrint Live Cost Estimator</span>
+            <span class="quick-jump-hint">Interactive Demo</span>
+          </button>
+          <button type="button" class="quick-jump-item" data-jump-action="case-study:smartprint-printease">
+            <span>Open SmartPrint – PrintEase Case Study</span>
+            <span class="quick-jump-hint">Modal</span>
+          </button>
+          <button type="button" class="quick-jump-item" data-jump-action="section:#journey">
+            <span>Jump to Academic &amp; Engineering Journey</span>
+            <span class="quick-jump-hint">Section 03</span>
+          </button>
+          <button type="button" class="quick-jump-item" data-jump-action="section:#contact">
+            <span>Jump to Contact Form</span>
+            <span class="quick-jump-hint">Section 04</span>
+          </button>
+          <button type="button" class="quick-jump-item" data-jump-action="toggle-theme">
+            <span>Switch Dark / Light Theme</span>
+            <span class="quick-jump-hint">Theme</span>
+          </button>
+          <button type="button" class="quick-jump-item" data-jump-action="copy-email">
+            <span>Copy Email (shingripradeep@gmail.com)</span>
+            <span class="quick-jump-hint">Clipboard</span>
+          </button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Accessible Case Study Modal (<dialog>) -->
+    <dialog
+      id="project-modal"
+      class="case-modal"
+      aria-labelledby="modal-title"
+      aria-describedby="modal-overview"
+    >
+      <div class="case-modal__surface">
+        <div class="case-modal__header">
+          <div>
+            <p class="card-kicker" id="modal-meta"></p>
+            <h2 class="case-modal__title" id="modal-title"></h2>
+          </div>
+          <button
+            type="button"
+            class="icon-btn case-modal__close"
+            id="modal-close"
+            aria-label="Close case study modal"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18"></path>
+              <path d="m6 6 12 12"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="case-modal__body">
+          <div class="case-modal__preview" id="modal-preview"></div>
+
+          <dl class="case-modal__metrics" id="modal-metrics"></dl>
+
+          <div class="case-modal__section">
+            <h3>Overview</h3>
+            <p id="modal-overview"></p>
+          </div>
+
+          <div class="case-modal__columns">
+            <div class="case-modal__section">
+              <h3>Key Challenges</h3>
+              <ul id="modal-challenges" class="case-list"></ul>
+            </div>
+
+            <div class="case-modal__section">
+              <h3>Architecture &amp; Approach</h3>
+              <ul id="modal-solution" class="case-list"></ul>
+            </div>
+          </div>
+
+          <div class="case-modal__section">
+            <h3>Outcomes</h3>
+            <ul id="modal-outcomes" class="case-list"></ul>
+          </div>
+
+          <div class="case-modal__stack">
+            <span class="meta-label">Technologies</span>
+            <p id="modal-stack" class="case-modal__stack-line"></p>
+          </div>
+        </div>
+
+        <div class="case-modal__footer">
+          <a href="#contact" class="btn btn-primary btn-sm" id="modal-live-link">Discuss This Build</a>
+          <a
+            href="https://github.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-secondary btn-sm"
+            id="modal-repo-link"
+          >
+            View Source on GitHub
+          </a>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Accessible Toast Region -->
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="/script.js"></script>
+  </body>
+</html>
